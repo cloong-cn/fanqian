@@ -871,9 +871,9 @@ function splitCard(s) {
   if (s.canManage) acts.push(`<button class="btn soft sm" data-settle>${waiting.length ? '提前结算' : '结算'}</button>`, `<button class="btn soft sm" data-cancel style="color:var(--danger)">取消合买</button>`);
   return `<section class="card" data-split="${s.id}">
     <div style="display:flex;align-items:baseline;gap:8px">
-      <div style="font-weight:600;font-size:16px;flex:1;min-width:0">${esc(s.item)}
+      <div style="font-weight:600;font-size:var(--fs-lg);flex:1;min-width:0">${esc(s.item)}
         ${open ? '' : `<span class="badge ${s.status === 'settled' ? 'accent' : ''}">${s.status === 'settled' ? '已结算' : '已取消'}</span>`}</div>
-      <div class="num" style="font-weight:700;font-size:17px">${yuan(s.totalCents)}</div></div>
+      <div class="num" style="font-weight:700;font-size:var(--fs-xl)">${yuan(s.totalCents)}</div></div>
     <div class="small muted" style="margin:2px 0 10px">${esc(s.creator.name)} 发起 · ${md(s.day)} · ${line}</div>
     <div class="chips">${s.members.map(chip).join('')}</div>
     ${acts.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${acts.join('')}</div>` : ''}
@@ -962,9 +962,9 @@ function renderMe() {
     ${header('我的')}
     <div class="card" style="display:flex;align-items:center;gap:14px">
       <div class="avatar lg">${initial(me.user.displayName)}</div>
-      <div><div style="font-weight:600;font-size:17px">${esc(me.user.displayName)}${me.user.isSuper ? '<span class="badge accent">总管理员</span>' : me.user.isAdmin ? '<span class="badge accent">管理员</span>' : ''}</div>
+      <div><div style="font-weight:600;font-size:var(--fs-xl)">${esc(me.user.displayName)}${me.user.isSuper ? '<span class="badge accent">总管理员</span>' : me.user.isAdmin ? '<span class="badge accent">管理员</span>' : ''}</div>
       <div class="small muted">用户名 ${esc(me.user.username)}${me.deptCount > 1 ? ' · ' + esc(me.dept.name) : ''}</div></div>
-      <div style="margin-left:auto;text-align:right"><div class="small muted">余额</div><div class="num ${me.balanceCents < 0 ? 'neg' : ''}" style="font-weight:700;font-size:18px">${yuan(me.balanceCents)}</div></div>
+      <div style="margin-left:auto;text-align:right"><div class="small muted">余额</div><div class="num ${me.balanceCents < 0 ? 'neg' : ''}" style="font-weight:700;font-size:var(--fs-xl)">${yuan(me.balanceCents)}</div></div>
     </div>
     <div class="card flush"><ul class="list">
       <li data-go="#/topup"><span class="meal-icon" style="--m: var(--accent)">${icon('wallet')}</span><div class="main"><div class="t">充值</div><div class="d">申请充值、查看充值记录</div></div>${me.pendingCents ? `<span class="badge wait">${yuan(me.pendingCents)} 待确认</span>` : ''}${icon('chev', 'chev')}</li>
@@ -999,8 +999,8 @@ function renderMe() {
 function auditList(rows, { showTarget = false } = {}) {
   if (!rows.length) return `<div class="card empty-state">${icon('history')}还没有记录</div>`;
   return `<div class="card flush"><ul class="list">${rows.map((r) => `<li style="cursor:default;align-items:flex-start">
-    <div class="avatar" style="width:34px;height:34px;font-size:14px">${initial(r.actor || '?')}</div>
-    <div class="main"><div class="t" style="font-size:14px">${esc(r.detail)}</div>
+    <div class="avatar" style="width:34px;height:34px;font-size:var(--fs-md)">${initial(r.actor || '?')}</div>
+    <div class="main"><div class="t" style="font-size:var(--fs-md)">${esc(r.detail)}</div>
       <div class="d">${fmtTime(r.at)} · ${esc(r.actor || '已删除用户')}${showTarget && r.targetId && r.targetId !== r.actorId ? ' → ' + esc(r.target || '') : ''}</div></div></li>`).join('')}</ul></div>`;
 }
 async function renderMyLog() {
